@@ -1,0 +1,32 @@
+[
+  {
+    "id": "TECH-101",
+    "title": "Bug : erreur 500 sur endpoint /factures en pic de charge",
+    "status": "Résolu",
+    "assignee": "Karim Belaid",
+    "priority": "Haute",
+    "description": "L'endpoint /factures renvoie une erreur 500 lorsque plus de 50 requêtes simultanées sont envoyées. Correctif : ajout d'un cache Redis pour réduire la charge sur la base de données.",
+    "created": "2026-04-02",
+    "resolved": "2026-04-05"
+  },
+  {
+    "id": "TECH-118",
+    "title": "Demande : ajouter un export CSV des commandes",
+    "status": "En cours",
+    "assignee": "Sophie Martin",
+    "priority": "Moyenne",
+    "description": "Le service commercial souhaite pouvoir exporter la liste des commandes du mois au format CSV depuis le tableau de bord interne.",
+    "created": "2026-06-01",
+    "resolved": null
+  },
+  {
+    "id": "TECH-124",
+    "title": "Migration base de données PostgreSQL 14 vers 16",
+    "status": "À faire",
+    "assignee": "Karim Belaid",
+    "priority": "Haute",
+    "description": "Planifier la migration de la base de données de production de PostgreSQL 14 vers PostgreSQL 16 pendant une fenêtre de maintenance de nuit.",
+    "created": "2026-06-20",
+    "resolved": null
+  }
+]

@@ -1,0 +1,3 @@
+cp /home/claude/vectorstore.py /mnt/user-data/outputs/vectorstore.py
+cp /home/claude/schemas.py /mnt/user-data/outputs/schemas.py
+cp /home/claude/routes.py /mnt/user-data/outputs/routes.py

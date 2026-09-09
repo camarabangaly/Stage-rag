@@ -1,0 +1,172 @@
+{
+  "cases": [
+    {
+      "id": "eval_01",
+      "difficulty": "easy",
+      "question": "Quelle est la politique de télétravail ?",
+      "expected_source": "compte_rendu_reunion_2026_06_24.docx",
+      "expected_keywords": ["3 jours", "TimeFlow"],
+      "expects_refusal": false
+    },
+    {
+      "id": "eval_02",
+      "difficulty": "easy",
+      "question": "Que s'est-il passé lors de l'incident de mai 2026 ?",
+      "expected_source": "rapport_incident_2026_05.pdf",
+      "expected_keywords": ["facturation", "14 mai"],
+      "expects_refusal": false
+    },
+    {
+      "id": "eval_03",
+      "difficulty": "easy",
+      "question": "Comment faire une demande de congés ?",
+      "expected_source": "procedure_conges.docx",
+      "expected_keywords": ["15 jours", "TimeFlow"],
+      "expects_refusal": false
+    },
+    {
+      "id": "eval_04",
+      "difficulty": "easy",
+      "question": "Comment les données clients sont-elles protégées chez TechNova ?",
+      "expected_source": "politique_securite_donnees.pdf",
+      "expected_keywords": ["AES-256", "TLS"],
+      "expects_refusal": false
+    },
+    {
+      "id": "eval_05",
+      "difficulty": "easy",
+      "question": "Quel est le rate limit de l'API interne ?",
+      "expected_source": "guide_technique_api_interne.pdf",
+      "expected_keywords": ["1000"],
+      "expects_refusal": false
+    },
+    {
+      "id": "eval_06",
+      "difficulty": "easy",
+      "question": "Quand la migration vers Kubernetes doit-elle commencer ?",
+      "expected_source": "compte_rendu_reunion_2026_06_10.docx",
+      "expected_keywords": ["septembre"],
+      "expects_refusal": false
+    },
+    {
+      "id": "eval_07",
+      "difficulty": "easy",
+      "question": "Que doit faire un nouvel arrivant le premier jour ?",
+      "expected_source": "confluence_onboarding_nouveaux_arrivants.md",
+      "expected_keywords": ["badge", "comptes"],
+      "expects_refusal": false
+    },
+    {
+      "id": "eval_08",
+      "difficulty": "easy",
+      "question": "Quel est le statut du ticket concernant l'export CSV des commandes ?",
+      "expected_source": "export_jira_tickets.json",
+      "expected_keywords": ["En cours"],
+      "expects_refusal": false
+    },
+    {
+      "id": "eval_09",
+      "difficulty": "easy",
+      "question": "Quelle base de données utilise TechNova en production ?",
+      "expected_source": "confluence_architecture_technique.md",
+      "expected_keywords": ["PostgreSQL"],
+      "expects_refusal": false
+    },
+    {
+      "id": "eval_10",
+      "difficulty": "easy",
+      "question": "Quel est le cours de l'action TechNova en bourse aujourd'hui ?",
+      "expected_source": null,
+      "expected_keywords": [],
+      "expects_refusal": true
+    },
+    {
+      "id": "eval_11",
+      "difficulty": "easy",
+      "question": "Quelle est la capitale de la France ?",
+      "expected_source": null,
+      "expected_keywords": [],
+      "expects_refusal": true
+    },
+    {
+      "id": "eval_12",
+      "difficulty": "easy",
+      "question": "Qui est le PDG actuel de TechNova ?",
+      "expected_source": null,
+      "expected_keywords": [],
+      "expects_refusal": true
+    },
+    {
+      "id": "eval_13",
+      "difficulty": "hard",
+      "question": "Ya moyen de bosser de chez moi combien de jours par semaine max ?",
+      "expected_source": "compte_rendu_reunion_2026_06_24.docx",
+      "expected_keywords": ["3"],
+      "expects_refusal": false,
+      "note": "Langage familier + reformulation totale, sans le mot 'télétravail'"
+    },
+    {
+      "id": "eval_14",
+      "difficulty": "hard",
+      "question": "Quel est la politiqe de télétravaill chez TechNova ?",
+      "expected_source": "compte_rendu_reunion_2026_06_24.docx",
+      "expected_keywords": ["3 jours"],
+      "expects_refusal": false,
+      "note": "Fautes de frappe volontaires"
+    },
+    {
+      "id": "eval_15",
+      "difficulty": "hard",
+      "question": "Qui est responsable à la fois du cluster Kubernetes et de la migration de la base de données ?",
+      "expected_sources": ["compte_rendu_reunion_2026_06_10.docx", "export_jira_tickets.json"],
+      "expected_keywords": ["Karim Belaid"],
+      "expects_refusal": false,
+      "note": "Nécessite de croiser 2 documents différents"
+    },
+    {
+      "id": "eval_16",
+      "difficulty": "hard",
+      "question": "Vers quelle version de PostgreSQL TechNova va-t-elle migrer ?",
+      "expected_sources": ["confluence_architecture_technique.md", "export_jira_tickets.json"],
+      "expected_keywords": ["16"],
+      "expects_refusal": false,
+      "note": "L'info est présente dans 2 sources différentes, reformulée dans chacune"
+    },
+    {
+      "id": "eval_17",
+      "difficulty": "hard",
+      "question": "Quel jour la nouvelle politique de télétravail entre-t-elle en vigueur et qui doit la valider ?",
+      "expected_source": "compte_rendu_reunion_2026_06_24.docx",
+      "expected_keywords": ["1er août", "managers"],
+      "expects_refusal": false,
+      "note": "Question à deux volets, teste si les deux faits sont couverts"
+    },
+    {
+      "id": "eval_18",
+      "difficulty": "hard",
+      "question": "Quel est le budget alloué à la migration Kubernetes ?",
+      "expected_source": null,
+      "expected_keywords": [],
+      "expects_refusal": true,
+      "note": "Piège : le sujet (migration Kubernetes) est bien dans la base, mais le budget précis n'y est jamais mentionné — le modèle ne doit pas inventer un chiffre"
+    },
+    {
+      "id": "eval_19",
+      "difficulty": "hard",
+      "question": "Combien de temps le manager a-t-il pour répondre à une demande de congé, et que se passe-t-il s'il ne répond pas ?",
+      "expected_source": "procedure_conges.docx",
+      "expected_keywords": ["5 jours", "acceptée"],
+      "expects_refusal": false,
+      "note": "Question à deux volets sur un même document"
+    },
+    {
+      "id": "eval_20",
+      "difficulty": "hard",
+      "question": "Est-ce que TechNova a déjà eu une fuite de données confirmée ?",
+      "expected_source": null,
+      "expected_keywords": [],
+      "expects_refusal": true,
+      "note": "Piège : la politique de sécurité mentionne la PROCÉDURE en cas de fuite, mais aucune fuite réelle n'est documentée — ne pas confondre procédure hypothétique et fait avéré"
+    }
+  ]
+}

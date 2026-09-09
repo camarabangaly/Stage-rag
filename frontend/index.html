@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova — Assistant de connaissances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EDF1F7;
+    --panel: #FFFFFF;
+    --ink: #171F2B;
+    --ink-soft: #626C7A;
+    --border: #DCE3ED;
+    --accent: #0E8074;
+    --accent-2: #3F6FE0;
+    --accent-soft: #E4F3F1;
+    --alert: #B5482D;
+    --alert-soft: #FBEAE5;
+    --radius: 14px;
+    --sidebar-w: 264px;
+
+    --bs-font-sans-serif: 'Inter', sans-serif;
+    --bs-body-bg: transparent;
+    --bs-primary: #0E8074;
+    --bs-primary-rgb: 14, 128, 116;
+    --bs-border-radius: 12px;
+    --bs-border-color: #DCE3ED;
+  }
+  .btn-primary {
+    --bs-btn-bg: #0E8074;
+    --bs-btn-border-color: #0E8074;
+    --bs-btn-hover-bg: #0B685E;
+    --bs-btn-hover-border-color: #0B685E;
+  }
+  .form-control:focus {
+    border-color: #0E8074;
+    box-shadow: 0 0 0 0.2rem rgba(14, 128, 116, 0.15);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Arrière-plan illustré */
+  .company-backdrop {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    background: linear-gradient(180deg, #E4EAF3 0%, var(--bg) 55%);
+  }
+  .watermark {
+    position: absolute; top: 50%; left: calc(50% + var(--sidebar-w) / 2);
+    transform: translate(-50%, -48%);
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: clamp(90px, 16vw, 220px);
+    color: #171F2B; opacity: 0.035; white-space: nowrap; user-select: none;
+  }
+  .skyline { position: absolute; bottom: 0; left: var(--sidebar-w); right: 0; width: calc(100% - var(--sidebar-w)); height: 34vh; opacity: 0.9; }
+
+  .glow { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.30; z-index: 0; pointer-events: none; }
+  .glow-1 { width: 480px; height: 480px; background: radial-gradient(circle, var(--accent) 0%, transparent 70%); top: -180px; left: 120px; animation: float1 18s ease-in-out infinite; }
+  .glow-2 { width: 420px; height: 420px; background: radial-gradient(circle, var(--accent-2) 0%, transparent 70%); bottom: -160px; right: -100px; animation: float2 22s ease-in-out infinite; }
+  @keyframes float1 { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(40px,30px); } }
+  @keyframes float2 { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(-30px,-40px); } }
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(14px);
+    border-right: 1px solid var(--border);
+    position: relative; z-index: 3;
+    display: flex; flex-direction: column;
+    padding: 18px 14px;
+    height: 100vh;
+    transition: width 0.2s ease, padding 0.2s ease;
+  }
+
+  .sidebar-brand {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 8px 18px;
+  }
+  .sidebar-brand .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .sidebar-brand .brand-mark {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--ink) 0%, #2A3646 100%);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12.5px;
+    flex-shrink: 0;
+  }
+  .sidebar-brand span.brand-name {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  .sidebar-icons { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+  .icon-btn {
+    width: 28px; height: 28px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; border: none; color: var(--ink-soft);
+    cursor: pointer; transition: background 0.15s ease, color 0.15s ease; flex-shrink: 0;
+  }
+  .icon-btn svg { width: 16px; height: 16px; }
+  .icon-btn:hover { background: #EEF1F6; color: var(--ink); }
+  .icon-btn.active { background: var(--accent-soft); color: var(--accent); }
+
+  .sidebar-search { padding: 0 8px 12px; }
+  .sidebar-search input {
+    width: 100%; font-size: 13px; padding: 8px 10px;
+    border: 1px solid var(--border); border-radius: 8px;
+    outline: none; font-family: 'Inter', sans-serif;
+  }
+  .sidebar-search input:focus { border-color: var(--accent); }
+
+  .new-chat-btn { display: flex; align-items: center; gap: 9px; width: 100%; font-size: 13.5px; font-weight: 500; color: var(--ink); background: #fff; border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px; cursor: pointer; transition: all 0.15s ease; margin-bottom: 6px; }
+  .new-chat-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .new-chat-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  /* Mode réduit : icônes seules */
+  .sidebar.collapsed { align-items: center; padding: 18px 10px; }
+  .sidebar.collapsed .sidebar-brand { justify-content: center; }
+  .sidebar.collapsed .sidebar-brand span.brand-name,
+  .sidebar.collapsed .sidebar-icons #searchBtn,
+  .sidebar.collapsed .sidebar-search,
+  .sidebar.collapsed .new-chat-btn span.btn-label,
+  .sidebar.collapsed .sidebar-section-label,
+  .sidebar.collapsed .discussions-list { display: none; }
+  .sidebar.collapsed .new-chat-btn { justify-content: center; padding: 10px; width: 40px; }
+  .sidebar.collapsed .brand-group { justify-content: center; }
+
+  .sidebar-section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    padding: 18px 10px 8px;
+  }
+
+  .discussions-list {
+    flex: 1; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+
+  .discussion-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--ink);
+    transition: background 0.15s ease;
+  }
+  .discussion-item:hover { background: #F0F3F8; }
+  .discussion-item.active { background: var(--accent-soft); color: var(--accent); }
+  .discussion-title {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;
+  }
+  .discussion-delete {
+    opacity: 0; flex-shrink: 0;
+    width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 6px; color: var(--ink-soft);
+    transition: all 0.15s ease;
+  }
+  .discussion-item:hover .discussion-delete { opacity: 1; }
+  .discussion-delete:hover { background: var(--alert-soft); color: var(--alert); }
+  .discussion-delete svg { width: 13px; height: 13px; }
+
+  .discussions-empty {
+    font-size: 12.5px; color: var(--ink-soft);
+    padding: 10px; text-align: center;
+  }
+
+  /* ---------- MAIN COLUMN ---------- */
+  .main-column {
+    flex: 1; position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    height: 100vh;
+    min-width: 0;
+  }
+
+  header {
+    position: relative; z-index: 2;
+    padding: 16px 28px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(14px);
+  }
+  .brand-text h1 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+  .brand-text p { margin: 2px 0 0; font-size: 12px; color: var(--ink-soft); }
+
+  .status {
+    font-size: 12px; font-family: 'IBM Plex Mono', monospace;
+    color: var(--ink-soft); background: #fff;
+    padding: 7px 12px; border-radius: 20px; border: 1px solid var(--border);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #9AA4B2; }
+  .dot.online { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .dot.offline { background: var(--alert); box-shadow: 0 0 0 3px var(--alert-soft); }
+
+  main {
+    flex: 1; overflow-y: auto;
+    display: flex; justify-content: center;
+    padding: 36px 20px 24px;
+  }
+
+  .thread { width: 100%; max-width: 740px; display: flex; flex-direction: column; gap: 24px; }
+
+  .empty-state { margin-top: 30px; text-align: center; }
+  .empty-icon {
+    width: 60px; height: 60px; margin: 0 auto 18px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 12px 28px rgba(14,128,116,0.25);
+  }
+  .empty-icon svg { width: 28px; height: 28px; }
+  .empty-state h2 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .empty-state p { color: var(--ink-soft); font-size: 14px; margin: 0; }
+
+  .suggestions-grid { margin-top: 26px; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .suggestion-chip {
+    text-align: left; font-size: 13.5px; padding: 14px 16px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    cursor: pointer; color: var(--ink); display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 1px 3px rgba(23,31,43,0.04); transition: all 0.18s ease;
+    width: 100%; height: 100%;
+  }
+  .suggestion-chip:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(23,31,43,0.08); }
+  .suggestion-chip .chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  @keyframes riseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .msg-row { display: flex; gap: 10px; animation: riseIn 0.35s ease; }
+  .msg-row.user { justify-content: flex-end; }
+
+  .avatar {
+    width: 30px; height: 30px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 12px; font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif; margin-top: 2px;
+  }
+  .avatar.assistant { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%); color: #fff; }
+  .avatar.user { background: var(--ink); color: #fff; }
+
+  .msg-user {
+    background: linear-gradient(135deg, var(--accent-2) 0%, #3560C9 100%);
+    color: #fff;
+    padding: 13px 17px;
+    border-radius: var(--radius) var(--radius) 4px var(--radius);
+    max-width: 68%;
+    font-size: 14.5px;
+    line-height: 1.55;
+    box-shadow: 0 4px 14px rgba(63,111,224,0.25);
+  }
+
+  .msg-assistant {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 4px var(--radius) var(--radius) var(--radius);
+    max-width: 86%; overflow: hidden; box-shadow: 0 2px 10px rgba(23,31,43,0.05);
+  }
+  .msg-assistant .answer { padding: 15px 18px 13px; font-size: 14.5px; line-height: 1.65; }
+  .msg-assistant.error .answer { color: var(--alert); background: var(--alert-soft); }
+
+  .sources { border-top: 1px solid var(--border); padding: 12px 18px 15px; background: #FAFBFD; }
+  .sources-label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--ink-soft); margin-bottom: 9px;
+  }
+  .source-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-tag {
+    font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 500; padding: 8px 12px;
+    background: #fff; color: var(--ink); border-radius: 9px;
+    cursor: pointer; border: 1px solid var(--border); max-width: 220px;
+    display: flex; align-items: center; gap: 7px; transition: all 0.15s ease;
+    box-shadow: 0 1px 2px rgba(23,31,43,0.04);
+  }
+  .source-tag .tag-icon { font-size: 15px; flex-shrink: 0; }
+  .source-tag .tag-filename { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .source-tag:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+
+  .source-detail {
+    display: none; margin-top: 9px; padding: 11px 13px; background: #fff;
+    border: 1px solid var(--border); border-radius: 8px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-soft); line-height: 1.55;
+  }
+  .source-detail.open { display: block; animation: riseIn 0.2s ease; }
+
+  .typing { display: flex; align-items: center; gap: 8px; padding: 17px 18px; }
+  .typing .typing-text { font-size: 13px; color: var(--ink-soft); }
+  .typing .typing-dots { display: flex; gap: 4px; }
+  .typing .typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blink 1.2s infinite ease-in-out; }
+  .typing .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+
+  .system-note {
+    display: flex; align-items: center; gap: 8px; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+    padding: 9px 16px; border-radius: 20px; max-width: fit-content; margin: 0 auto;
+    animation: riseIn 0.3s ease;
+  }
+  .system-note.success { background: var(--accent-soft); color: var(--accent); }
+  .system-note.error { background: var(--alert-soft); color: var(--alert); }
+
+  .composer {
+    flex-shrink: 0;
+    display: flex; justify-content: center;
+    padding: 16px 20px 20px;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+  .composer-inner {
+    width: 100%; max-width: 740px; background: var(--panel);
+    border: 1px solid var(--border); border-radius: 16px;
+    display: flex; align-items: center; padding: 7px 7px 7px 18px;
+    box-shadow: 0 8px 28px rgba(23,31,43,0.10);
+    transition: border-color 0.15s ease;
+  }
+  .composer-inner:focus-within { border-color: var(--accent); }
+  .composer-inner input {
+    flex: 1; border: none; outline: none; font-size: 14.5px;
+    padding: 11px 0; background: transparent; color: var(--ink);
+  }
+  .composer-inner input::placeholder { color: #A7AFBC; }
+
+  .send-btn {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    color: #fff; border: none; border-radius: 11px; width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0; transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .send-btn svg { width: 17px; height: 17px; }
+  .send-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .send-btn:not(:disabled):hover { transform: scale(1.06); }
+  .send-btn:not(:disabled):active { transform: scale(0.96); }
+
+  .attach-btn {
+    background: transparent; color: var(--ink-soft); border: none;
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0; transition: background 0.15s ease, color 0.15s ease;
+  }
+  .attach-btn svg { width: 18px; height: 18px; }
+  .attach-btn:hover { background: var(--accent-soft); color: var(--accent); }
+  .attach-btn.uploading { animation: spin 1s linear infinite; color: var(--accent); }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .msg-actions {
+    display: flex; align-items: center; gap: 4px;
+    padding: 6px 14px 10px;
+  }
+  .msg-action-btn {
+    width: 28px; height: 28px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; border: none; color: var(--ink-soft);
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .msg-action-btn svg { width: 15px; height: 15px; }
+  .msg-action-btn:hover { background: #F0F3F8; color: var(--ink); }
+  .msg-action-btn.active-up { color: var(--accent); background: var(--accent-soft); }
+  .msg-action-btn.active-down { color: var(--alert); background: var(--alert-soft); }
+  .msg-action-btn.copied { color: var(--accent); }
+
+  .cursor-blink {
+    display: inline-block; width: 2px; height: 15px;
+    background: var(--ink); margin-left: 2px; vertical-align: middle;
+    animation: blink 0.9s infinite;
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-thumb { background: #C7CEDA; border-radius: 8px; }
+
+  /* ---------- Overlay générique (réutilisé par le Rattrapage) ---------- */
+  .role-gate {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(23,31,43,0.35);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .role-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 18px; padding: 40px 36px; max-width: 440px; width: 90%;
+    box-shadow: 0 20px 50px rgba(23,31,43,0.12);
+    text-align: center; position: relative; z-index: 1;
+  }
+  .role-card .empty-icon { margin-bottom: 16px; }
+  .role-card h2 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0 0 6px; }
+  .role-card p { color: var(--ink-soft); font-size: 13.5px; margin: 0 0 24px; }
+</style>
+</head>
+<body>
+
+<div class="company-backdrop">
+  <div class="watermark">TECHNOVA</div>
+  <svg class="skyline" viewBox="0 0 1200 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skylineGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#171F2B" stop-opacity="0.10"/>
+        <stop offset="100%" stop-color="#171F2B" stop-opacity="0.18"/>
+      </linearGradient>
+    </defs>
+    <rect x="20" y="140" width="70" height="160" fill="url(#skylineGrad)"/>
+    <rect x="100" y="90" width="55" height="210" fill="url(#skylineGrad)"/>
+    <rect x="165" y="170" width="90" height="130" fill="url(#skylineGrad)"/>
+    <rect x="270" y="60" width="45" height="240" fill="url(#skylineGrad)"/>
+    <rect x="330" y="130" width="65" height="170" fill="url(#skylineGrad)"/>
+    <rect x="410" y="180" width="100" height="120" fill="url(#skylineGrad)"/>
+    <rect x="525" y="40" width="50" height="260" fill="url(#skylineGrad)"/>
+    <rect x="590" y="110" width="75" height="190" fill="url(#skylineGrad)"/>
+    <rect x="680" y="160" width="60" height="140" fill="url(#skylineGrad)"/>
+    <rect x="755" y="75" width="55" height="225" fill="url(#skylineGrad)"/>
+    <rect x="825" y="150" width="90" height="150" fill="url(#skylineGrad)"/>
+    <rect x="930" y="100" width="48" height="200" fill="url(#skylineGrad)"/>
+    <rect x="990" y="175" width="80" height="125" fill="url(#skylineGrad)"/>
+    <rect x="1085" y="120" width="55" height="180" fill="url(#skylineGrad)"/>
+  </svg>
+</div>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-group">
+      <div class="brand-mark">TN</div>
+      <span class="brand-name">TechNova</span>
+    </div>
+    <div class="sidebar-icons">
+      <button class="icon-btn" id="searchBtn" title="Rechercher une discussion">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="toggleSidebarBtn" title="Réduire la barre latérale">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="sidebar-search" id="sidebarSearch" style="display:none;">
+    <input type="text" id="searchInput" placeholder="Rechercher une discussion...">
+  </div>
+
+  <button class="new-chat-btn" id="newChatBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12h14"/>
+    </svg>
+    <span class="btn-label">Nouvelle conversation</span>
+  </button>
+
+  <button class="new-chat-btn" id="catchupBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+    </svg>
+    <span class="btn-label">Rattrapage (absence)</span>
+  </button>
+
+  <div class="sidebar-section-label">Discussions</div>
+  <div class="discussions-list" id="discussionsList">
+    <div class="discussions-empty">Aucune discussion pour le moment</div>
+  </div>
+</aside>
+
+<div class="main-column">
+  <header class="d-flex align-items-center justify-content-between">
+    <div class="brand-text">
+      <h1>Assistant de connaissances</h1>
+      <p>TechNova · Recherche interne augmentée</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="thread" id="thread">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5L12 2Z" fill="white"/>
+          </svg>
+        </div>
+        <h2>Pose une question sur TechNova</h2>
+        <p>Procédures RH, incidents techniques, tickets Jira, documentation interne...</p>
+        <div class="row row-cols-2 g-2 suggestions-grid">
+          <div class="col"><div class="suggestion-chip" data-q="Quelle est la politique de télétravail ?"><span class="chip-dot"></span>Politique de télétravail</div></div>
+          <div class="col"><div class="suggestion-chip" data-q="Que s'est-il passé lors de l'incident de mai 2026 ?"><span class="chip-dot"></span>Incident de mai 2026</div></div>
+          <div class="col"><div class="suggestion-chip" data-q="Comment demander des congés ?"><span class="chip-dot"></span>Demande de congés</div></div>
+          <div class="col"><div class="suggestion-chip" data-q="Quels sont les endpoints de l'API interne ?"><span class="chip-dot"></span>API interne</div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="composer">
+    <div class="composer-inner d-flex align-items-center gap-1">
+      <button class="attach-btn" id="attachBtn" title="Joindre un document (PDF, Word, JSON, Markdown)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.44 11.05l-9.19 9.19a5 5 0 01-7.07-7.07l9.19-9.19a3.5 3.5 0 014.95 4.95l-9.2 9.19a1.5 1.5 0 01-2.12-2.12l8.49-8.48"/>
+        </svg>
+      </button>
+      <input type="file" id="fileInput" accept=".pdf,.docx,.json,.md" style="display:none">
+      <input type="text" class="form-control border-0" id="questionInput" placeholder="Écris ta question ici..." autocomplete="off" autocapitalize="sentences" spellcheck="true" lang="fr">
+      <button class="send-btn btn" id="sendBtn" title="Envoyer">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 12L20 4L13 20L11 13L4 12Z" fill="white"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="role-gate" id="catchupGate" style="display:none;">
+  <div class="role-card">
+    <div class="empty-icon" style="margin-left:auto;margin-right:auto;">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L14.5 8.5L21 11L14.5 13.5L12 20L9.5 13.5L3 11L9.5 8.5L12 2Z" fill="white"/>
+      </svg>
+    </div>
+    <h2>Rattrapage après une absence</h2>
+    <p>Indique tes dates d'absence, on résume tout ce qui s'est passé pendant cette période.</p>
+    <div style="display:flex; flex-direction:column; gap:12px; text-align:left; margin-bottom:18px;">
+      <div>
+        <label style="font-size:12.5px; color:var(--ink-soft); display:block; margin-bottom:4px;">Du</label>
+        <input type="date" id="catchupStart" class="form-control">
+      </div>
+      <div>
+        <label style="font-size:12.5px; color:var(--ink-soft); display:block; margin-bottom:4px;">Au</label>
+        <input type="date" id="catchupEnd" class="form-control">
+      </div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="new-chat-btn" id="catchupCancelBtn" style="justify-content:center;">Annuler</button>
+      <button class="send-btn btn" id="catchupSubmitBtn" style="width:auto; padding:10px 18px; border-radius:10px;">Générer le résumé</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_BASE = "http://localhost:8000";
+  const STORAGE_KEY = "technova_conversations";
+
+  const thread = document.getElementById("thread");
+  const emptyState = document.getElementById("emptyState");
+  const input = document.getElementById("questionInput");
+  const sendBtn = document.getElementById("sendBtn");
+  const attachBtn = document.getElementById("attachBtn");
+  const fileInput = document.getElementById("fileInput");
+  const discussionsList = document.getElementById("discussionsList");
+
+  const docTypeLabels = { pdf: "PDF", docx: "Word", confluence: "Confluence", jira_export: "Jira" };
+
+  // ---------- État de la conversation courante ----------
+  let currentConversationId = generateId();
+  let currentMessages = []; // [{role, content, sources?}]
+  let messageCounter = 0;
+  let isWaitingForResponse = false;
+
+  function generateId() {
+    return "c_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  // ---------- Persistance (localStorage) ----------
+  function loadAllConversations() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveAllConversations(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  function persistCurrentConversation() {
+    if (currentMessages.length === 0) return;
+    const list = loadAllConversations();
+    const firstUserMsg = currentMessages.find(m => m.role === "user");
+    const title = firstUserMsg ? firstUserMsg.content.slice(0, 55) : "Nouvelle discussion";
+    const existingIdx = list.findIndex(c => c.id === currentConversationId);
+    const record = { id: currentConversationId, title, messages: currentMessages, updatedAt: Date.now() };
+    if (existingIdx >= 0) list[existingIdx] = record; else list.unshift(record);
+    saveAllConversations(list);
+    renderDiscussionsList();
+  }
+
+  function renderDiscussionsList(filterText = "") {
+    let list = loadAllConversations().sort((a, b) => b.updatedAt - a.updatedAt);
+    if (filterText.trim()) {
+      const q = filterText.trim().toLowerCase();
+      list = list.filter(c => c.title.toLowerCase().includes(q));
+    }
+    if (list.length === 0) {
+      discussionsList.innerHTML = `<div class="discussions-empty">${filterText ? "Aucun résultat" : "Aucune discussion pour le moment"}</div>`;
+      return;
+    }
+    discussionsList.innerHTML = list.map(c => `
+      <div class="discussion-item ${c.id === currentConversationId ? "active" : ""}" data-id="${c.id}">
+        <span class="discussion-title">${escapeHtml(c.title)}</span>
+        <span class="discussion-delete" data-delete-id="${c.id}" title="Supprimer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0l-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6"/>
+          </svg>
+        </span>
+      </div>
+    `).join("");
+
+    discussionsList.querySelectorAll(".discussion-item").forEach(item => {
+      item.addEventListener("click", (e) => {
+        if (e.target.closest(".discussion-delete")) return;
+        loadConversation(item.dataset.id);
+      });
+    });
+    discussionsList.querySelectorAll(".discussion-delete").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        deleteConversation(btn.dataset.deleteId);
+      });
+    });
+  }
+
+  function loadConversation(id) {
+    const list = loadAllConversations();
+    const convo = list.find(c => c.id === id);
+    if (!convo) return;
+
+    currentConversationId = id;
+    currentMessages = convo.messages;
+
+    thread.innerHTML = "";
+    thread.appendChild(emptyState);
+    emptyState.style.display = "none";
+
+    let lastUserQuestion = "";
+    currentMessages.forEach(m => {
+      if (m.role === "user") { renderUserMessage(m.content); lastUserQuestion = m.content; }
+      else renderAssistantMessage(m.content, m.sources || [], false, lastUserQuestion);
+    });
+
+    renderDiscussionsList();
+  }
+
+  function deleteConversation(id) {
+    let list = loadAllConversations().filter(c => c.id !== id);
+    saveAllConversations(list);
+    if (id === currentConversationId) startNewConversation();
+    else renderDiscussionsList();
+  }
+
+  function startNewConversation() {
+    currentConversationId = generateId();
+    currentMessages = [];
+    thread.innerHTML = "";
+    thread.appendChild(emptyState);
+    emptyState.style.display = "block";
+    renderDiscussionsList();
+  }
+
+  function escapeHtml(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // ---------- Rendu Markdown minimal ----------
+  function renderAnswer(text) {
+    const escaped = escapeHtml(text);
+    const withBold = escaped.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    return withBold.replace(/\n/g, "<br>");
+  }
+
+  function scrollToBottom() {
+    const mainEl = document.querySelector("main");
+    mainEl.scrollTo({ top: mainEl.scrollHeight, behavior: "auto" });
+    // Un second passage après le prochain repaint, au cas où le contenu
+    // injecté (sources, polices) changerait encore la hauteur juste après.
+    requestAnimationFrame(() => {
+      mainEl.scrollTo({ top: mainEl.scrollHeight, behavior: "auto" });
+    });
+  }
+
+  // Indique si l'utilisateur est déjà proche du bas du fil de discussion.
+  // Utilisé pendant le streaming pour ne pas forcer le défilement s'il a
+  // volontairement remonté lire le début de la réponse en cours.
+  function isNearBottom(threshold = 80) {
+    const mainEl = document.querySelector("main");
+    return mainEl.scrollHeight - mainEl.scrollTop - mainEl.clientHeight < threshold;
+  }
+
+  // ---------- Rendu des messages ----------
+  function renderUserMessage(text) {
+    emptyState.style.display = "none";
+    const row = document.createElement("div");
+    row.className = "msg-row user";
+    row.innerHTML = `<div class="msg-user"></div><div class="avatar user">Moi</div>`;
+    row.querySelector(".msg-user").textContent = text;
+    thread.appendChild(row);
+  }
+
+  const docTypeIcons = { pdf: "📕", docx: "📘", confluence: "📗", jira_export: "🎫" };
+
+  function buildActionsHtml() {
+    return `
+      <div class="msg-actions">
+        <button class="msg-action-btn" data-action="copy" title="Copier la réponse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+        <button class="msg-action-btn" data-action="share" title="Partager (copie question + réponse)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        </button>
+        <button class="msg-action-btn" data-action="up" title="Bonne réponse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12M15 5.88L14 10h6.29a2 2 0 011.94 2.5l-2.34 9A2 2 0 0117.96 23H7a2 2 0 01-2-2V12a2 2 0 012-2h1.76a2 2 0 001.79-1.11L14 2a2.5 2.5 0 011 2v1.88z"/></svg>
+        </button>
+        <button class="msg-action-btn" data-action="down" title="Mauvaise réponse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V2M9 18.12L10 14H3.71a2 2 0 01-1.94-2.5l2.34-9A2 2 0 016.04 1H17a2 2 0 012 2v9a2 2 0 01-2 2h-1.76a2 2 0 00-1.79 1.11L10 22a2.5 2.5 0 01-1-2v-1.88z"/></svg>
+        </button>
+      </div>`;
+  }
+
+  function wireActionButtons(row, question, getAnswerText) {
+    row.querySelectorAll(".msg-action-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const action = btn.dataset.action;
+        const answerText = getAnswerText();
+
+        if (action === "copy") {
+          await navigator.clipboard.writeText(answerText);
+          btn.classList.add("copied");
+          setTimeout(() => btn.classList.remove("copied"), 1200);
+        } else if (action === "share") {
+          const shareText = `Question : ${question}\n\nRéponse : ${answerText}`;
+          if (navigator.share) {
+            navigator.share({ text: shareText }).catch(() => {});
+          } else {
+            await navigator.clipboard.writeText(shareText);
+            btn.classList.add("copied");
+            setTimeout(() => btn.classList.remove("copied"), 1200);
+          }
+        } else if (action === "up" || action === "down") {
+          const isActive = btn.classList.contains(`active-${action}`);
+          row.querySelectorAll(`.msg-action-btn[data-action="up"], .msg-action-btn[data-action="down"]`)
+            .forEach(b => b.classList.remove("active-up", "active-down"));
+          if (!isActive) {
+            btn.classList.add(`active-${action}`);
+            try {
+              await fetch(`${API_BASE}/api/feedback`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ question, answer: answerText, rating: action }),
+              });
+            } catch (e) { /* silencieux : le feedback n'est pas critique */ }
+          }
+        }
+      });
+    });
+  }
+
+  function renderAssistantMessage(answer, sources, isError, question = "") {
+    const row = document.createElement("div");
+    row.className = "msg-row";
+    const rowId = ++messageCounter;
+    const safeSources = Array.isArray(sources) ? sources : [];
+
+    const sourcesHtml = safeSources.length
+      ? `<div class="sources">
+           <div class="sources-label">📎 Sources utilisées (${safeSources.length})</div>
+           <div class="source-tags">
+             ${safeSources.map((s, i) => `
+               <div class="source-tag" data-idx="${i}">
+                 <span class="tag-icon">${docTypeIcons[s.doc_type] || "📄"}</span>
+                 <span class="tag-filename">${escapeHtml(s.source || "")}</span>
+               </div>`).join("")}
+           </div>
+           ${safeSources.map((s, i) => `<div class="source-detail" id="detail-${rowId}-${i}">${escapeHtml(s.extract || "")}...</div>`).join("")}
+         </div>`
+      : "";
+
+    row.innerHTML = `
+      <div class="avatar assistant">TN</div>
+      <div class="msg-assistant ${isError ? "error" : ""}">
+        <div class="answer"></div>
+        ${sourcesHtml}
+        ${isError ? "" : buildActionsHtml()}
+      </div>`;
+    row.querySelector(".answer").innerHTML = renderAnswer(answer);
+    thread.appendChild(row);
+
+    if (safeSources.length) {
+      const details = row.querySelectorAll(".source-detail");
+      row.querySelectorAll(".source-tag").forEach((tag, i) => {
+        tag.addEventListener("click", () => details[i].classList.toggle("open"));
+      });
+    }
+    if (!isError) {
+      wireActionButtons(row, question, () => row.querySelector(".answer").innerText);
+    }
+    return row;
+  }
+
+  function addTypingIndicator() {
+    const row = document.createElement("div");
+    row.className = "msg-row";
+    row.id = "typingRow";
+    row.innerHTML = `<div class="avatar assistant">TN</div><div class="msg-assistant"><div class="typing"><span class="typing-text">L'IA réfléchit</span><span class="typing-dots"><span></span><span></span><span></span></span></div></div>`;
+    thread.appendChild(row);
+    scrollToBottom();
+  }
+
+  function removeTypingIndicator() {
+    const row = document.getElementById("typingRow");
+    if (row) row.remove();
+  }
+
+  function addSystemNote(text, isError = false) {
+    emptyState.style.display = "none";
+    const row = document.createElement("div");
+    row.className = "msg-row";
+    row.style.justifyContent = "center";
+    row.innerHTML = `<div class="system-note ${isError ? "error" : "success"}">${text}</div>`;
+    thread.appendChild(row);
+    scrollToBottom();
+  }
+
+  // ---------- Envoi d'une question (streaming) ----------
+  async function sendQuestion(question) {
+    if (isWaitingForResponse) return; // une question est déjà en cours de traitement
+    if (!question.trim()) return;
+    isWaitingForResponse = true;
+    input.value = "";
+    sendBtn.disabled = true;
+    attachBtn.disabled = true;
+
+    renderUserMessage(question);
+    scrollToBottom();
+    addTypingIndicator();
+
+    const historyForApi = currentMessages.map(m => ({ role: m.role, content: m.content }));
+    let accumulatedText = "";
+    let receivedSources = [];
+    let streamRow = null;
+
+    try {
+      const res = await fetch(`${API_BASE}/api/ask/stream`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, history: historyForApi }),
+      });
+
+      if (!res.ok || !res.body) {
+        removeTypingIndicator();
+        const err = await res.json().catch(() => ({}));
+        renderAssistantMessage(err.detail || "Une erreur est survenue.", [], true);
+        scrollToBottom();
+        return;
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+
+        const lines = buffer.split("\n");
+        buffer = lines.pop(); // dernière ligne potentiellement incomplète, gardée pour la suite
+
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          let event;
+          try { event = JSON.parse(line); } catch { continue; }
+
+          if (event.type === "sources") {
+            receivedSources = event.sources || [];
+          } else if (event.type === "token") {
+            const wasNearBottom = isNearBottom();
+            if (!streamRow) {
+              removeTypingIndicator();
+              streamRow = renderAssistantMessage("", [], false, question);
+            }
+            accumulatedText += event.text;
+            const answerEl = streamRow.querySelector(".answer");
+            answerEl.innerHTML = renderAnswer(accumulatedText) + '<span class="cursor-blink"></span>';
+            // Ne force le défilement que si l'utilisateur était déjà en bas :
+            // s'il a remonté manuellement lire le début, on ne le dérange pas.
+            if (wasNearBottom) scrollToBottom();
+          } else if (event.type === "error") {
+            removeTypingIndicator();
+            renderAssistantMessage(event.message || "Une erreur est survenue.", [], true);
+            scrollToBottom();
+            return;
+          }
+        }
+      }
+
+      // Flux terminé : on retire le curseur clignotant et on ajoute les sources
+      const wasNearBottomAtEnd = isNearBottom();
+      if (streamRow) {
+        streamRow.querySelector(".answer").innerHTML = renderAnswer(accumulatedText);
+        if (receivedSources.length) {
+          streamRow.remove();
+          streamRow = renderAssistantMessage(accumulatedText, receivedSources, false, question);
+        }
+      } else {
+        removeTypingIndicator();
+        streamRow = renderAssistantMessage(accumulatedText || "Je ne trouve pas cette information dans la base de connaissances.", receivedSources, false, question);
+      }
+      if (wasNearBottomAtEnd) scrollToBottom();
+
+      currentMessages.push({ role: "user", content: question });
+      currentMessages.push({ role: "assistant", content: accumulatedText, sources: receivedSources });
+      persistCurrentConversation();
+    } catch (e) {
+      removeTypingIndicator();
+      renderAssistantMessage("Impossible de contacter l'API. Vérifie qu'elle tourne bien sur le port 8000.", [], true);
+      scrollToBottom();
+    } finally {
+      isWaitingForResponse = false;
+      input.disabled = false;
+      input.placeholder = "Écris ta question ici...";
+      sendBtn.disabled = false;
+      attachBtn.disabled = false;
+      input.focus();
+    }
+  }
+
+  // ---------- Upload de documents ----------
+  attachBtn.addEventListener("click", () => fileInput.click());
+
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+
+    attachBtn.classList.add("uploading");
+    addSystemNote(`⏳ Ajout de « ${file.name} » à la base de connaissances...`);
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const res = await fetch(`${API_BASE}/api/upload`, { method: "POST", body: formData });
+      const data = await res.json();
+      thread.lastElementChild.remove();
+
+      if (!res.ok) {
+        addSystemNote(`✕ ${data.detail || "Échec de l'ajout du document."}`, true);
+      } else {
+        addSystemNote(`✓ « ${data.filename} » indexé (${data.chunks_indexed} extrait${data.chunks_indexed > 1 ? "s" : ""}) — tu peux poser des questions dessus`);
+      }
+    } catch (e) {
+      thread.lastElementChild.remove();
+      addSystemNote("✕ Impossible de contacter l'API pour l'upload.", true);
+    } finally {
+      attachBtn.classList.remove("uploading");
+      fileInput.value = "";
+    }
+  });
+
+  // ---------- Événements ----------
+  // Met automatiquement en majuscule la première lettre de la saisie
+  input.addEventListener("input", () => {
+    if (input.value.length === 1) {
+      input.value = input.value.charAt(0).toUpperCase() + input.value.slice(1);
+    }
+  });
+
+  sendBtn.addEventListener("click", () => sendQuestion(input.value));
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") sendQuestion(input.value); });
+  document.querySelectorAll(".suggestion-chip").forEach(chip => {
+    chip.addEventListener("click", () => sendQuestion(chip.dataset.q));
+  });
+  document.getElementById("newChatBtn").addEventListener("click", startNewConversation);
+
+  // ---------- Rattrapage après une absence ----------
+  const catchupBtn = document.getElementById("catchupBtn");
+  const catchupGate = document.getElementById("catchupGate");
+  const catchupStart = document.getElementById("catchupStart");
+  const catchupEnd = document.getElementById("catchupEnd");
+  const catchupCancelBtn = document.getElementById("catchupCancelBtn");
+  const catchupSubmitBtn = document.getElementById("catchupSubmitBtn");
+
+  catchupBtn.addEventListener("click", () => { catchupGate.style.display = "flex"; });
+  catchupCancelBtn.addEventListener("click", () => { catchupGate.style.display = "none"; });
+
+  catchupSubmitBtn.addEventListener("click", async () => {
+    const start = catchupStart.value;
+    const end = catchupEnd.value;
+    if (!start || !end) {
+      alert("Merci de renseigner les deux dates.");
+      return;
+    }
+    catchupGate.style.display = "none";
+    emptyState.style.display = "none";
+
+    renderUserMessage(`🗓️ Rattrapage du ${start} au ${end}`);
+    scrollToBottom();
+    addTypingIndicator();
+
+    try {
+      const res = await fetch(`${API_BASE}/api/catchup`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ start_date: start, end_date: end }),
+      });
+      removeTypingIndicator();
+
+      const data = await res.json();
+      if (!res.ok) {
+        renderAssistantMessage(data.detail || "Une erreur est survenue.", [], true);
+        scrollToBottom();
+        return;
+      }
+
+      const sourcesForDisplay = (data.documents_covered || []).map(d => ({
+        source: d.source,
+        doc_type: d.doc_type,
+        extract: `Daté du ${d.document_date}`,
+      }));
+      renderAssistantMessage(data.summary, sourcesForDisplay, false, `Rattrapage du ${start} au ${end}`);
+      scrollToBottom();
+
+      currentMessages.push({ role: "user", content: `Rattrapage du ${start} au ${end}` });
+      currentMessages.push({ role: "assistant", content: data.summary, sources: sourcesForDisplay });
+      persistCurrentConversation();
+    } catch (e) {
+      removeTypingIndicator();
+      renderAssistantMessage("Impossible de contacter l'API pour le rattrapage.", [], true);
+      scrollToBottom();
+    }
+  });
+
+  // ---------- Recherche dans les discussions ----------
+  const searchBtn = document.getElementById("searchBtn");
+  const sidebarSearch = document.getElementById("sidebarSearch");
+  const searchInput = document.getElementById("searchInput");
+
+  searchBtn.addEventListener("click", () => {
+    const isVisible = sidebarSearch.style.display !== "none";
+    sidebarSearch.style.display = isVisible ? "none" : "block";
+    searchBtn.classList.toggle("active", !isVisible);
+    if (!isVisible) { searchInput.focus(); } else { searchInput.value = ""; renderDiscussionsList(); }
+  });
+  searchInput.addEventListener("input", () => renderDiscussionsList(searchInput.value));
+
+  // ---------- Repli / dépli de la barre latérale ----------
+  const sidebar = document.getElementById("sidebar");
+  const toggleSidebarBtn = document.getElementById("toggleSidebarBtn");
+  const EXPANDED_WIDTH = "264px";
+  const COLLAPSED_WIDTH = "68px";
+
+  toggleSidebarBtn.addEventListener("click", () => {
+    const collapsed = sidebar.classList.toggle("collapsed");
+    document.documentElement.style.setProperty("--sidebar-w", collapsed ? COLLAPSED_WIDTH : EXPANDED_WIDTH);
+    if (collapsed) {
+      sidebarSearch.style.display = "none";
+      searchBtn.classList.remove("active");
+    }
+  });
+
+  renderDiscussionsList();
+</script>
+
+</body>
+</html>

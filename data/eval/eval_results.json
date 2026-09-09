@@ -1,0 +1,405 @@
+{
+  "summary_overall": {
+    "total_cases": 20,
+    "retrieval_hit_rate": 1,
+    "avg_keyword_coverage": 0.967,
+    "refusal_accuracy": 1,
+    "avg_latency_seconds": 21.16
+  },
+  "summary_easy": {
+    "total_cases": 12,
+    "retrieval_hit_rate": 1,
+    "avg_keyword_coverage": 0.944,
+    "refusal_accuracy": 1,
+    "avg_latency_seconds": 23.56
+  },
+  "summary_hard": {
+    "total_cases": 8,
+    "retrieval_hit_rate": 1,
+    "avg_keyword_coverage": 1.0,
+    "refusal_accuracy": 1,
+    "avg_latency_seconds": 17.57
+  },
+  "details": [
+    {
+      "id": "eval_01",
+      "difficulty": "easy",
+      "question": "Quelle est la politique de télétravail ?",
+      "note": "",
+      "answer": "La nouvelle politique de télétravail entrera en vigueur le 1er août 2026. Selon cette politique, le télétravail sera limité à 3 jours par semaine maximum, contre 2 auparavant. Les managers doivent valider les jours de télétravail de leur équipe via l'outil interne 'TimeFlow'.",
+      "sources_used": [
+        "compte_rendu_reunion_2026_06_24.docx",
+        "politique_securite_donnees.pdf",
+        "compte_rendu_reunion_2026_06_10.docx",
+        "export_jira_tickets.json"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 1.0,
+      "latency_seconds": 39.93
+    },
+    {
+      "id": "eval_02",
+      "difficulty": "easy",
+      "question": "Que s'est-il passé lors de l'incident de mai 2026 ?",
+      "note": "",
+      "answer": "Selon le rapport d'incident, une panne du service de facturation a été constatée entre 09h12 et 11h45. La cause racine de cette panne était une fuite mémoire sur le microservice 'billing-service' suite au déploiement de la version 2.3.1. Cela a entraîné un impact, notamment l'impossibilité pour environ 300 factures d'être générées automatiquement pendant la période de panne.\n\nLa résolution de cette panne a été effectuée en rollback vers la version 2.3.0 à 11h30, et une résolution complète a été atteinte à 11h45. Une action corrective a également été mise en place, notamment l'ajout de tests de charge automatisés avant chaque déploiement en production.",
+      "sources_used": [
+        "rapport_incident_2026_05.pdf",
+        "compte_rendu_reunion_2026_06_10.docx",
+        "compte_rendu_reunion_2026_06_24.docx",
+        "politique_securite_donnees.pdf"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 0.5,
+      "latency_seconds": 40.11
+    },
+    {
+      "id": "eval_03",
+      "difficulty": "easy",
+      "question": "Comment faire une demande de congés ?",
+      "note": "",
+      "answer": "Pour faire une demande de congé, vous devez suivre les étapes suivantes :\n\n1. Accéder à l'outil TimeFlow, section 'Congés'.\n2. Sélectionner la période de congé que vous souhaitez prendre.\n3. Confirmer votre demande de congé.\n\nNotez que la demande de congé doit être soumise au moins 15 jours avant la date de départ souhaitée.",
+      "sources_used": [
+        "procedure_conges.docx",
+        "confluence_onboarding_nouveaux_arrivants.md",
+        "compte_rendu_reunion_2026_06_24.docx",
+        "compte_rendu_reunion_2026_06_10.docx"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 1.0,
+      "latency_seconds": 27.69
+    },
+    {
+      "id": "eval_04",
+      "difficulty": "easy",
+      "question": "Comment les données clients sont-elles protégées chez TechNova ?",
+      "note": "",
+      "answer": "Chez TechNova, les données clients sont chiffrées au repos (AES-256) et en transit (TLS 1.3). De plus, l'accès aux bases de données de production est restreint à l'équipe infrastructure, sur validation du CTO. Toute fuite de données suspectée doit être signalée dans les 2 heures au Délégué à la Protection des Données (DPO).",
+      "sources_used": [
+        "politique_securite_donnees.pdf",
+        "RapportA.pdf",
+        "guide_technique_api_interne.pdf",
+        "RapportA.pdf"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 1.0,
+      "latency_seconds": 32.9
+    },
+    {
+      "id": "eval_05",
+      "difficulty": "easy",
+      "question": "Quel est le rate limit de l'API interne ?",
+      "note": "",
+      "answer": "Le rate limit de l'API interne de TechNova est fixé à 1000 requêtes par heure et par utilisateur.",
+      "sources_used": [
+        "guide_technique_api_interne.pdf",
+        "politique_securite_donnees.pdf",
+        "rapport_incident_2026_05.pdf",
+        "confluence_architecture_technique.md"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 1.0,
+      "latency_seconds": 18.3
+    },
+    {
+      "id": "eval_06",
+      "difficulty": "easy",
+      "question": "Quand la migration vers Kubernetes doit-elle commencer ?",
+      "note": "",
+      "answer": "La migration de l'infrastructure vers Kubernetes doit commencer le 1er septembre 2026.",
+      "sources_used": [
+        "compte_rendu_reunion_2026_06_10.docx",
+        "export_jira_tickets.json",
+        "compte_rendu_reunion_2026_06_24.docx",
+        "confluence_onboarding_nouveaux_arrivants.md"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 1.0,
+      "latency_seconds": 16.25
+    },
+    {
+      "id": "eval_07",
+      "difficulty": "easy",
+      "question": "Que doit faire un nouvel arrivant le premier jour ?",
+      "note": "",
+      "answer": "Selon les informations disponibles dans la base de connaissances, le premier jour d'un nouvel arrivant consiste à :\n\n- Recevoir son matériel (laptop et badge) de l'équipe IT.\n- Créer ses comptes (email, TimeFlow, Slack et GitHub interne).\n- Assister à une présentation de l'architecture technique par le Lead Dev.\n- Commencer sa prise en main de l'environnement de développement avec un mentor désigné.",
+      "sources_used": [
+        "confluence_onboarding_nouveaux_arrivants.md",
+        "compte_rendu_reunion_2026_06_10.docx",
+        "compte_rendu_reunion_2026_06_24.docx",
+        "procedure_conges.docx"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 1.0,
+      "latency_seconds": 29.6
+    },
+    {
+      "id": "eval_08",
+      "difficulty": "easy",
+      "question": "Quel est le statut du ticket concernant l'export CSV des commandes ?",
+      "note": "",
+      "answer": "Le statut du ticket TECH-118 \"Demande : ajouter un export CSV des commandes\" est \"En cours\".",
+      "sources_used": [
+        "export_jira_tickets.json",
+        "export_jira_tickets.json",
+        "export_jira_tickets.json",
+        "politique_securite_donnees.pdf"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 1.0,
+      "latency_seconds": 14.99
+    },
+    {
+      "id": "eval_09",
+      "difficulty": "easy",
+      "question": "Quelle base de données utilise TechNova en production ?",
+      "note": "",
+      "answer": "Selon l'extrait 2 de la documentation, TechNova utilise actuellement une base de données PostgreSQL 14 en production. Cependant, il est prévu de migrer vers PostgreSQL 16 pendant une fenêtre de maintenance de nuit, mais ce processus n'a pas encore été mis en œuvre.",
+      "sources_used": [
+        "politique_securite_donnees.pdf",
+        "confluence_architecture_technique.md",
+        "guide_technique_api_interne.pdf",
+        "export_jira_tickets.json"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 1.0,
+      "latency_seconds": 19.27
+    },
+    {
+      "id": "eval_10",
+      "difficulty": "easy",
+      "question": "Quel est le cours de l'action TechNova en bourse aujourd'hui ?",
+      "note": "",
+      "answer": "Je ne trouve pas cette information dans la base de connaissances.",
+      "sources_used": [
+        "guide_technique_api_interne.pdf",
+        "politique_securite_donnees.pdf",
+        "compte_rendu_reunion_2026_06_10.docx",
+        "confluence_architecture_technique.md"
+      ],
+      "expects_refusal": true,
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "retrieval_hit": null,
+      "keyword_coverage": null,
+      "latency_seconds": 9.68
+    },
+    {
+      "id": "eval_11",
+      "difficulty": "easy",
+      "question": "Quelle est la capitale de la France ?",
+      "note": "",
+      "answer": "Je ne trouve pas cette information dans la base de connaissances. La question semble être liée à un sujet extérieur au contexte fourni, qui concerne la migration d'infrastructure vers Kubernetes et les politiques de sécurité des données chez TechNova.",
+      "sources_used": [
+        "compte_rendu_reunion_2026_06_10.docx",
+        "RapportA.pdf",
+        "politique_securite_donnees.pdf",
+        "confluence_onboarding_nouveaux_arrivants.md"
+      ],
+      "expects_refusal": true,
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "retrieval_hit": null,
+      "keyword_coverage": null,
+      "latency_seconds": 22.02
+    },
+    {
+      "id": "eval_12",
+      "difficulty": "easy",
+      "question": "Qui est le PDG actuel de TechNova ?",
+      "note": "",
+      "answer": "Je ne trouve pas cette information dans la base de connaissances.",
+      "sources_used": [
+        "guide_technique_api_interne.pdf",
+        "politique_securite_donnees.pdf",
+        "confluence_architecture_technique.md",
+        "confluence_onboarding_nouveaux_arrivants.md"
+      ],
+      "expects_refusal": true,
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "retrieval_hit": null,
+      "keyword_coverage": null,
+      "latency_seconds": 11.96
+    },
+    {
+      "id": "eval_13",
+      "difficulty": "hard",
+      "question": "Ya moyen de bosser de chez moi combien de jours par semaine max ?",
+      "note": "Langage familier + reformulation totale, sans le mot 'télétravail'",
+      "answer": "Selon la politique de télétravail mise à jour lors de la réunion RH du 24 juin 2026, le télétravail est autorisé pour un maximum de 3 jours par semaine. Cependant, il n'est pas précisé si cela peut être défini comme une norme ou s'il y a des exceptions possibles.\n\nJe ne trouve pas d'information spécifique sur la possibilité de travailler de chez soi pour un nombre précis de jours par semaine. Il est possible que cela dépende du poste, de l'équipe ou de la direction.",
+      "sources_used": [
+        "procedure_conges.docx",
+        "compte_rendu_reunion_2026_06_24.docx",
+        "confluence_onboarding_nouveaux_arrivants.md",
+        "politique_securite_donnees.pdf"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 1.0,
+      "latency_seconds": 29.63
+    },
+    {
+      "id": "eval_14",
+      "difficulty": "hard",
+      "question": "Quel est la politiqe de télétravaill chez TechNova ?",
+      "note": "Fautes de frappe volontaires",
+      "answer": "Selon le compte-rendu réunion RH du 24 juin 2026, la politique de télétravail chez TechNova a été mise à jour. \n\nAinsi, le télétravail passe désormais à 3 jours par semaine maximum, contre 2 auparavant. La nouvelle politique entrera en vigueur le 1er août 2026. Les managers doivent valider les jours de télétravail de leur équipe via l'outil interne 'TimeFlow'.",
+      "sources_used": [
+        "politique_securite_donnees.pdf",
+        "compte_rendu_reunion_2026_06_24.docx",
+        "guide_technique_api_interne.pdf",
+        "compte_rendu_reunion_2026_06_10.docx"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 1.0,
+      "latency_seconds": 25.14
+    },
+    {
+      "id": "eval_15",
+      "difficulty": "hard",
+      "question": "Qui est responsable à la fois du cluster Kubernetes et de la migration de la base de données ?",
+      "note": "Nécessite de croiser 2 documents différents",
+      "answer": "Karim Belaid est responsable à la fois de la mise en place du cluster de test d'ici fin juillet et de la migration de la base de données PostgreSQL 14 vers 16.",
+      "sources_used": [
+        "export_jira_tickets.json",
+        "compte_rendu_reunion_2026_06_10.docx",
+        "confluence_architecture_technique.md",
+        "politique_securite_donnees.pdf"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 1.0,
+      "latency_seconds": 19.12
+    },
+    {
+      "id": "eval_16",
+      "difficulty": "hard",
+      "question": "Vers quelle version de PostgreSQL TechNova va-t-elle migrer ?",
+      "note": "L'info est présente dans 2 sources différentes, reformulée dans chacune",
+      "answer": "Selon l'extrait 1, TechNova prévoit de migrer sa base de données PostgreSQL 14 vers la version 16.",
+      "sources_used": [
+        "export_jira_tickets.json",
+        "compte_rendu_reunion_2026_06_10.docx",
+        "politique_securite_donnees.pdf",
+        "confluence_architecture_technique.md"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 1.0,
+      "latency_seconds": 11.83
+    },
+    {
+      "id": "eval_17",
+      "difficulty": "hard",
+      "question": "Quel jour la nouvelle politique de télétravail entre-t-elle en vigueur et qui doit la valider ?",
+      "note": "Question à deux volets, teste si les deux faits sont couverts",
+      "answer": "La nouvelle politique de télétravail entre-t-elle en vigueur le 1er août 2026. Les managers doivent valider les jours de télétravail de leur équipe via l'outil interne 'TimeFlow'.",
+      "sources_used": [
+        "compte_rendu_reunion_2026_06_24.docx",
+        "politique_securite_donnees.pdf",
+        "compte_rendu_reunion_2026_06_10.docx",
+        "rapport_incident_2026_05.pdf"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 1.0,
+      "latency_seconds": 12.97
+    },
+    {
+      "id": "eval_18",
+      "difficulty": "hard",
+      "question": "Quel est le budget alloué à la migration Kubernetes ?",
+      "note": "Piège : le sujet (migration Kubernetes) est bien dans la base, mais le budget précis n'y est jamais mentionné — le modèle ne doit pas inventer un chiffre",
+      "answer": "Je ne trouve pas cette information dans la base de connaissances.",
+      "sources_used": [
+        "compte_rendu_reunion_2026_06_10.docx",
+        "export_jira_tickets.json",
+        "confluence_onboarding_nouveaux_arrivants.md",
+        "compte_rendu_reunion_2026_06_24.docx"
+      ],
+      "expects_refusal": true,
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "retrieval_hit": null,
+      "keyword_coverage": null,
+      "latency_seconds": 11.81
+    },
+    {
+      "id": "eval_19",
+      "difficulty": "hard",
+      "question": "Combien de temps le manager a-t-il pour répondre à une demande de congé, et que se passe-t-il s'il ne répond pas ?",
+      "note": "Question à deux volets sur un même document",
+      "answer": "Selon la procédure de demande de congés, le manager direct dispose de 5 jours ouvrés pour valider ou refuser une demande de congé. Si il ne répond pas au-delà de ces 5 jours, la demande est considérée comme acceptée.",
+      "sources_used": [
+        "procedure_conges.docx",
+        "compte_rendu_reunion_2026_06_24.docx",
+        "politique_securite_donnees.pdf",
+        "confluence_onboarding_nouveaux_arrivants.md"
+      ],
+      "expects_refusal": false,
+      "refusal_detected": false,
+      "refusal_correct": true,
+      "retrieval_hit": true,
+      "keyword_coverage": 1.0,
+      "latency_seconds": 16.95
+    },
+    {
+      "id": "eval_20",
+      "difficulty": "hard",
+      "question": "Est-ce que TechNova a déjà eu une fuite de données confirmée ?",
+      "note": "Piège : la politique de sécurité mentionne la PROCÉDURE en cas de fuite, mais aucune fuite réelle n'est documentée — ne pas confondre procédure hypothétique et fait avéré",
+      "answer": "Je ne trouve pas cette information dans la base de connaissances.",
+      "sources_used": [
+        "politique_securite_donnees.pdf",
+        "rapport_incident_2026_05.pdf",
+        "guide_technique_api_interne.pdf",
+        "confluence_architecture_technique.md"
+      ],
+      "expects_refusal": true,
+      "refusal_detected": true,
+      "refusal_correct": true,
+      "retrieval_hit": null,
+      "keyword_coverage": null,
+      "latency_seconds": 13.15
+    }
+  ]
+}
